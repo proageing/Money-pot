@@ -1,0 +1,8 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/close-expired-pots",
+      "schedule": "0 * * * *"
+    }
+  ]
+}

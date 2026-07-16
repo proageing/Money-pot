@@ -14,11 +14,15 @@ export const contributeSchema = z.object({
   amount: z.number().positive().max(50_000),
   contributorName: z.string().trim().max(80).optional(),
   message: z.string().trim().max(500).optional(),
+  photoUrl: z.string().url().optional(),
   showAmount: z.boolean().default(true),
   showMessage: z.boolean().default(true),
 });
 
 export const withdrawSchema = z.object({
-  manageToken: z.string().min(1),
   tipPercent: z.union([z.literal(0), z.literal(2), z.literal(4)]),
+});
+
+export const manageLoginSchema = z.object({
+  email: z.string().trim().email(),
 });

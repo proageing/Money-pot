@@ -49,8 +49,8 @@ model Organizer {
 model Pot {
   id          String    @id @default(cuid())
   slug        String    @unique
-  // Bearer credential for the organizer to manage/withdraw without a full
-  // account system (MVP simplification — see README for the production plan).
+  // Legacy internal identifier, superseded by the emailed magic-link flow
+  // (see ManageAccessToken). No longer accepted from clients as a credential.
   manageToken String    @unique @default(cuid())
   title       String
   description String?
@@ -66,8 +66,24 @@ model Pot {
 
   contributions Contribution[]
   withdrawals   Withdrawal[]
+  manageAccessTokens ManageAccessToken[]
 
   @@index([organizerId])
+}
+
+// One-time emailed login tokens for the organizer "manage" flow (see
+// lib/manage-session.ts for the signed session cookie they exchange into).
+model ManageAccessToken {
+  id         String    @id @default(cuid())
+  tokenHash  String    @unique
+  expiresAt  DateTime
+  consumedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  potId String
+  pot   Pot    @relation(fields: [potId], references: [id])
+
+  @@index([potId])
 }
 
 // A hold period (72h) is applied after a contribution is paid before its

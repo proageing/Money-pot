@@ -3,8 +3,10 @@ import { prisma } from "@/lib/prisma";
 import { stripe } from "@/lib/stripe";
 import { getAvailableBalance } from "@/lib/balance";
 import { formatAmount } from "@/lib/money";
+import { hasValidManageSession } from "@/lib/manage-session";
 import { WithdrawForm } from "./withdraw-form";
 import { OnboardButton } from "./onboard-button";
+import { ManageLoginForm } from "./manage-login-form";
 
 export const dynamic = "force-dynamic";
 
@@ -12,8 +14,7 @@ export default async function ManagePotPage(
   props: PageProps<"/pot/[slug]/manage">,
 ) {
   const { slug } = await props.params;
-  const { token } = await props.searchParams;
-  const manageToken = Array.isArray(token) ? token[0] : token;
+  const { loginError } = await props.searchParams;
 
   const pot = await prisma.pot.findUnique({
     where: { slug },
@@ -23,8 +24,22 @@ export default async function ManagePotPage(
     },
   });
 
-  if (!pot || !manageToken || pot.manageToken !== manageToken) {
+  if (!pot) {
     notFound();
+  }
+
+  if (!(await hasValidManageSession(pot.id))) {
+    return (
+      <main className="mx-auto max-w-lg px-6 py-16">
+        <h1 className="text-3xl font-bold">Manage &ldquo;{pot.title}&rdquo;</h1>
+        <p className="mt-2 text-neutral-600">
+          Sign in to check contributions and withdraw funds.
+        </p>
+        <div className="mt-8">
+          <ManageLoginForm slug={slug} loginError={Boolean(loginError)} />
+        </div>
+      </main>
+    );
   }
 
   const availableAmount = await getAvailableBalance(pot.id);
@@ -49,12 +64,11 @@ export default async function ManagePotPage(
         {payoutsEnabled ? (
           <WithdrawForm
             slug={pot.slug}
-            manageToken={manageToken}
             availableAmount={availableAmount}
             currency={pot.currency}
           />
         ) : (
-          <OnboardButton slug={pot.slug} manageToken={manageToken} />
+          <OnboardButton slug={pot.slug} />
         )}
       </div>
 

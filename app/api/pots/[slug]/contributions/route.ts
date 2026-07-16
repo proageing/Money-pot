@@ -20,12 +20,13 @@ export async function POST(
   }
 
   const pot = await prisma.pot.findUnique({ where: { slug } });
+  const isPastDeadline = pot?.deadline ? pot.deadline < new Date() : false;
 
-  if (!pot || pot.status !== "OPEN") {
+  if (!pot || pot.status !== "OPEN" || isPastDeadline) {
     return NextResponse.json({ error: "Pot not found" }, { status: 404 });
   }
 
-  const { amount, contributorName, message, showAmount, showMessage } =
+  const { amount, contributorName, message, photoUrl, showAmount, showMessage } =
     parsed.data;
   const amountMinor = toMinorUnits(amount);
 
@@ -43,6 +44,7 @@ export async function POST(
       currency: pot.currency,
       contributorName: contributorName || undefined,
       message: message || undefined,
+      photoUrl: photoUrl || undefined,
       amountVisibility: showAmount ? "EVERYONE" : "ORGANIZER_ONLY",
       messageVisibility: showMessage ? "EVERYONE" : "ORGANIZER_ONLY",
       stripePaymentIntentId: paymentIntent.id,

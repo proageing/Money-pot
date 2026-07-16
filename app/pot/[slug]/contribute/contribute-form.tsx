@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { loadStripe } from "@stripe/stripe-js";
+import { upload } from "@vercel/blob/client";
 import {
   Elements,
   PaymentElement,
@@ -16,6 +17,7 @@ type Details = {
   amount: number;
   contributorName?: string;
   message?: string;
+  photoUrl?: string;
   showAmount: boolean;
   showMessage: boolean;
 };
@@ -31,10 +33,28 @@ export function ContributeForm({ slug }: { slug: string }) {
     setError(null);
 
     const form = new FormData(event.currentTarget);
+    const photo = form.get("photo") as File | null;
+
+    let photoUrl: string | undefined;
+    if (photo && photo.size > 0) {
+      try {
+        const blob = await upload(photo.name, photo, {
+          access: "public",
+          handleUploadUrl: "/api/upload",
+        });
+        photoUrl = blob.url;
+      } catch {
+        setSubmitting(false);
+        setError("Couldn't upload your photo. Please try again.");
+        return;
+      }
+    }
+
     const details: Details = {
       amount: Number(form.get("amount")),
       contributorName: (form.get("contributorName") as string) || undefined,
       message: (form.get("message") as string) || undefined,
+      photoUrl,
       showAmount: form.get("showAmount") === "on",
       showMessage: form.get("showMessage") === "on",
     };
@@ -103,6 +123,16 @@ export function ContributeForm({ slug }: { slug: string }) {
           maxLength={500}
           rows={3}
           className="rounded-lg border border-neutral-300 px-3 py-2"
+        />
+      </label>
+
+      <label className="flex flex-col gap-1">
+        <span className="text-sm font-medium">Photo (optional)</span>
+        <input
+          name="photo"
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          className="text-sm"
         />
       </label>
 

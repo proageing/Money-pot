@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { createPotSchema } from "@/lib/validation";
 import { createPotSlug } from "@/lib/slug";
 import { toMinorUnits } from "@/lib/money";
+import { issueManageLink } from "@/lib/manage-login";
 
 export async function POST(request: Request) {
   const body = await request.json();
@@ -43,14 +44,7 @@ export async function POST(request: Request) {
     },
   });
 
-  // manageToken is only ever returned here, at creation time — the organizer
-  // must save this link to manage the pot later (see README for the
-  // production plan to replace this with emailed magic links).
-  return NextResponse.json(
-    {
-      slug: pot.slug,
-      manageToken: pot.manageToken,
-    },
-    { status: 201 },
-  );
+  await issueManageLink(pot.id, pot.slug, organizer.email);
+
+  return NextResponse.json({ slug: pot.slug }, { status: 201 });
 }

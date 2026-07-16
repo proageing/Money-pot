@@ -2,13 +2,7 @@
 
 import { useState } from "react";
 
-export function OnboardButton({
-  slug,
-  manageToken,
-}: {
-  slug: string;
-  manageToken: string;
-}) {
+export function OnboardButton({ slug }: { slug: string }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -18,8 +12,6 @@ export function OnboardButton({
 
     const res = await fetch(`/api/pots/${slug}/onboarding`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ manageToken }),
     });
 
     if (!res.ok) {

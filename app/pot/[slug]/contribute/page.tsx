@@ -10,8 +10,9 @@ export default async function ContributePage(
   const { slug } = await props.params;
 
   const pot = await prisma.pot.findUnique({ where: { slug } });
+  const isPastDeadline = pot?.deadline ? pot.deadline < new Date() : false;
 
-  if (!pot || pot.status !== "OPEN") {
+  if (!pot || pot.status !== "OPEN" || isPastDeadline) {
     notFound();
   }
 
