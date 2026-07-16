@@ -1,0 +1,80 @@
+import { notFound } from "next/navigation";
+import { prisma } from "@/lib/prisma";
+import { stripe } from "@/lib/stripe";
+import { getAvailableBalance } from "@/lib/balance";
+import { formatAmount } from "@/lib/money";
+import { WithdrawForm } from "./withdraw-form";
+import { OnboardButton } from "./onboard-button";
+
+export const dynamic = "force-dynamic";
+
+export default async function ManagePotPage(
+  props: PageProps<"/pot/[slug]/manage">,
+) {
+  const { slug } = await props.params;
+  const { token } = await props.searchParams;
+  const manageToken = Array.isArray(token) ? token[0] : token;
+
+  const pot = await prisma.pot.findUnique({
+    where: { slug },
+    include: {
+      organizer: true,
+      withdrawals: { orderBy: { createdAt: "desc" } },
+    },
+  });
+
+  if (!pot || !manageToken || pot.manageToken !== manageToken) {
+    notFound();
+  }
+
+  const availableAmount = await getAvailableBalance(pot.id);
+
+  let payoutsEnabled = false;
+  if (pot.organizer.stripeConnectAccountId) {
+    const account = await stripe.accounts.retrieve(
+      pot.organizer.stripeConnectAccountId,
+    );
+    payoutsEnabled = Boolean(account.payouts_enabled);
+  }
+
+  return (
+    <main className="mx-auto max-w-lg px-6 py-16">
+      <h1 className="text-3xl font-bold">Manage &ldquo;{pot.title}&rdquo;</h1>
+      <p className="mt-2 text-neutral-600">
+        Funds are held for 72h after each contribution before they can be
+        withdrawn.
+      </p>
+
+      <div className="mt-8">
+        {payoutsEnabled ? (
+          <WithdrawForm
+            slug={pot.slug}
+            manageToken={manageToken}
+            availableAmount={availableAmount}
+            currency={pot.currency}
+          />
+        ) : (
+          <OnboardButton slug={pot.slug} manageToken={manageToken} />
+        )}
+      </div>
+
+      {pot.withdrawals.length > 0 && (
+        <section className="mt-10">
+          <h2 className="text-lg font-semibold">Withdrawal history</h2>
+          <ul className="mt-4 flex flex-col gap-3">
+            {pot.withdrawals.map((w) => (
+              <li
+                key={w.id}
+                className="flex items-center justify-between rounded-lg border border-neutral-200 p-4 text-sm"
+              >
+                <span>{new Date(w.createdAt).toLocaleDateString()}</span>
+                <span>{formatAmount(w.payoutAmount, pot.currency)}</span>
+                <span className="text-neutral-500">{w.status}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </main>
+  );
+}

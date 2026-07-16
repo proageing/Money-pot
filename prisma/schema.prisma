@@ -1,0 +1,113 @@
+// Prisma schema for the Money Pot platform.
+// Amounts are stored in minor currency units (e.g. cents) to avoid float rounding.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum PotStatus {
+  OPEN
+  CLOSED
+}
+
+enum Visibility {
+  EVERYONE
+  ORGANIZER_ONLY
+}
+
+enum ContributionStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+
+enum WithdrawalStatus {
+  PENDING
+  PROCESSING
+  PAID
+  FAILED
+}
+
+model Organizer {
+  id                      String   @id @default(cuid())
+  email                   String   @unique
+  name                    String?
+  stripeConnectAccountId  String?  @unique
+  identityVerified        Boolean  @default(false)
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
+
+  pots Pot[]
+}
+
+model Pot {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  // Bearer credential for the organizer to manage/withdraw without a full
+  // account system (MVP simplification — see README for the production plan).
+  manageToken String    @unique @default(cuid())
+  title       String
+  description String?
+  goalAmount  Int?
+  currency    String    @default("eur")
+  deadline    DateTime?
+  status      PotStatus @default(OPEN)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  organizerId String
+  organizer   Organizer @relation(fields: [organizerId], references: [id])
+
+  contributions Contribution[]
+  withdrawals   Withdrawal[]
+
+  @@index([organizerId])
+}
+
+// A hold period (72h) is applied after a contribution is paid before its
+// funds count toward what an organizer can withdraw — see availableAt.
+model Contribution {
+  id                    String              @id @default(cuid())
+  amount                Int
+  currency              String              @default("eur")
+  contributorName       String?
+  message               String?
+  photoUrl              String?
+  amountVisibility      Visibility          @default(EVERYONE)
+  messageVisibility     Visibility          @default(EVERYONE)
+  status                ContributionStatus  @default(PENDING)
+  availableAt           DateTime?
+  stripePaymentIntentId String              @unique
+  createdAt             DateTime            @default(now())
+  updatedAt             DateTime            @updatedAt
+
+  potId String
+  pot   Pot    @relation(fields: [potId], references: [id])
+
+  @@index([potId])
+}
+
+// tipAmount is the organizer's voluntary contribution to the platform,
+// chosen at withdrawal time (default 2%, can be set to 0).
+model Withdrawal {
+  id               String           @id @default(cuid())
+  amount           Int
+  tipPercent       Int              @default(0)
+  tipAmount        Int              @default(0)
+  payoutAmount     Int
+  status           WithdrawalStatus @default(PENDING)
+  stripeTransferId String?
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  potId String
+  pot   Pot    @relation(fields: [potId], references: [id])
+
+  @@index([potId])
+}
