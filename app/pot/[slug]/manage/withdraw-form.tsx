@@ -95,7 +95,7 @@ export function WithdrawForm({
         type="button"
         onClick={handleWithdraw}
         disabled={submitting || availableAmount <= 0}
-        className="mt-4 w-full rounded-full bg-neutral-900 px-6 py-3 font-semibold text-white disabled:opacity-50"
+        className="mt-4 w-full rounded-full bg-brand px-6 py-3 font-semibold text-white disabled:opacity-50"
       >
         {submitting ? "Processing…" : "Send to my bank"}
       </button>

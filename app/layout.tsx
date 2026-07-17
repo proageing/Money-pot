@@ -39,7 +39,7 @@ export default function RootLayout({
             </Link>
             <Link
               href="/pot/new"
-              className="rounded-full bg-neutral-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-neutral-800"
+              className="rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-dark"
             >
               Start a pot
             </Link>

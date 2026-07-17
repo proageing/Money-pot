@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { CreditCard, Link2, ShieldCheck, Wallet } from "lucide-react";
 import { HeroIllustration } from "@/components/hero-illustration";
+import { HowItWorks } from "@/components/how-it-works";
+import { TrustStrip } from "@/components/trust-strip";
 
 const features = [
   {
@@ -42,7 +44,7 @@ export default function Home() {
           <ul className="mt-8 flex flex-col gap-4 text-left">
             {features.map(({ icon: Icon, title, description }) => (
               <li key={title} className="flex items-start gap-3">
-                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-700">
+                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-light text-brand-dark">
                   <Icon size={16} strokeWidth={2.25} />
                 </span>
                 <span>
@@ -59,7 +61,7 @@ export default function Home() {
 
           <Link
             href="/pot/new"
-            className="mt-10 inline-block rounded-full bg-neutral-900 px-8 py-3 font-semibold text-white transition hover:bg-neutral-800"
+            className="mt-10 inline-block rounded-full bg-brand px-8 py-3 font-semibold text-white transition hover:bg-brand-dark"
           >
             Start a pot
           </Link>
@@ -67,6 +69,9 @@ export default function Home() {
 
         <HeroIllustration />
       </div>
+
+      <HowItWorks />
+      <TrustStrip />
     </main>
   );
 }

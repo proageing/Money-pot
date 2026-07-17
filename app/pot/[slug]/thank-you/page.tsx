@@ -15,7 +15,7 @@ export default async function ThankYouPage(
       <div className="mt-8 flex flex-col items-center gap-3">
         <Link
           href={`/pot/${slug}`}
-          className="rounded-full bg-neutral-900 px-6 py-3 font-semibold text-white"
+          className="rounded-full bg-brand px-6 py-3 font-semibold text-white"
         >
           Back to the pot
         </Link>

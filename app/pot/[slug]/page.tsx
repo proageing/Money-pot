@@ -55,7 +55,7 @@ export default async function PotPage(props: PageProps<"/pot/[slug]">) {
           <h1 className="text-3xl font-bold">{pot.title}</h1>
           <p
             className={`mt-1 text-sm font-semibold ${
-              isClosed ? "text-neutral-500" : "text-green-700"
+              isClosed ? "text-neutral-500" : "text-brand-dark"
             }`}
           >
             {isClosed
@@ -82,7 +82,7 @@ export default async function PotPage(props: PageProps<"/pot/[slug]">) {
             {progress !== null && (
               <div className="mt-2 h-2 w-full rounded-full bg-neutral-200">
                 <div
-                  className="h-2 rounded-full bg-green-600"
+                  className="h-2 rounded-full bg-brand"
                   style={{ width: `${progress}%` }}
                 />
               </div>
@@ -100,7 +100,7 @@ export default async function PotPage(props: PageProps<"/pot/[slug]">) {
             ) : (
               <Link
                 href={`/pot/${pot.slug}/contribute`}
-                className="rounded-full bg-neutral-900 px-6 py-3 font-semibold text-white"
+                className="rounded-full bg-brand px-6 py-3 font-semibold text-white"
               >
                 Contribute
               </Link>

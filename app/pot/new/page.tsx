@@ -123,7 +123,7 @@ export default function NewPotPage() {
         <button
           type="submit"
           disabled={submitting}
-          className="mt-2 rounded-full bg-neutral-900 px-6 py-3 font-semibold text-white disabled:opacity-50"
+          className="mt-2 rounded-full bg-brand px-6 py-3 font-semibold text-white disabled:opacity-50"
         >
           {submitting ? "Creating…" : "Create a pot"}
         </button>

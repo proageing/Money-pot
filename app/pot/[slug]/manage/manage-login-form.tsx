@@ -60,7 +60,7 @@ export function ManageLoginForm({
       <button
         type="submit"
         disabled={submitting}
-        className="rounded-full bg-neutral-900 px-6 py-3 font-semibold text-white disabled:opacity-50"
+        className="rounded-full bg-brand px-6 py-3 font-semibold text-white disabled:opacity-50"
       >
         {submitting ? "Sending…" : "Email me a manage link"}
       </button>
