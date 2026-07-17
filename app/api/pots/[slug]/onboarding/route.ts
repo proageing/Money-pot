@@ -28,6 +28,13 @@ export async function POST(
       country: "FR",
       email: pot.organizer.email,
       capabilities: {
+        // Stripe requires card_payments alongside transfers for Express
+        // accounts in several countries (including FR), even though this
+        // platform never charges cards on the connected account itself —
+        // contributions are charged to the platform's own account and only
+        // the payout amount is transferred out ("separate charges and
+        // transfers").
+        card_payments: { requested: true },
         transfers: { requested: true },
       },
     });
