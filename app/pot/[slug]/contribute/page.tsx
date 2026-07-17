@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { HandHeart } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { ContributeForm } from "./contribute-form";
 
@@ -18,12 +19,15 @@ export default async function ContributePage(
 
   return (
     <main className="mx-auto max-w-lg px-6 py-16">
-      <h1 className="text-3xl font-bold">Contribute to {pot.title}</h1>
+      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-light text-brand-dark">
+        <HandHeart size={22} strokeWidth={2} />
+      </span>
+      <h1 className="mt-4 text-3xl font-bold">Contribute to {pot.title}</h1>
       <p className="mt-2 text-neutral-600">
         No account needed. Payments are secured by Stripe.
       </p>
 
-      <div className="mt-8">
+      <div className="mt-8 rounded-2xl border border-brand-light bg-white p-6">
         <ContributeForm slug={pot.slug} />
       </div>
     </main>

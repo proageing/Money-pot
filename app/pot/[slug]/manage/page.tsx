@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { Settings2 } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { stripe } from "@/lib/stripe";
 import { getAvailableBalance } from "@/lib/balance";
@@ -31,11 +32,14 @@ export default async function ManagePotPage(
   if (!(await hasValidManageSession(pot.id))) {
     return (
       <main className="mx-auto max-w-lg px-6 py-16">
-        <h1 className="text-3xl font-bold">Manage &ldquo;{pot.title}&rdquo;</h1>
+        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-light text-brand-dark">
+          <Settings2 size={22} strokeWidth={2} />
+        </span>
+        <h1 className="mt-4 text-3xl font-bold">Manage &ldquo;{pot.title}&rdquo;</h1>
         <p className="mt-2 text-neutral-600">
           Sign in to check contributions and withdraw funds.
         </p>
-        <div className="mt-8">
+        <div className="mt-8 rounded-2xl border border-brand-light bg-white p-6">
           <ManageLoginForm slug={slug} loginError={Boolean(loginError)} />
         </div>
       </main>
@@ -54,7 +58,10 @@ export default async function ManagePotPage(
 
   return (
     <main className="mx-auto max-w-lg px-6 py-16">
-      <h1 className="text-3xl font-bold">Manage &ldquo;{pot.title}&rdquo;</h1>
+      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-light text-brand-dark">
+        <Settings2 size={22} strokeWidth={2} />
+      </span>
+      <h1 className="mt-4 text-3xl font-bold">Manage &ldquo;{pot.title}&rdquo;</h1>
       <p className="mt-2 text-neutral-600">
         Funds are held for 72h after each contribution before they can be
         withdrawn.
@@ -79,7 +86,7 @@ export default async function ManagePotPage(
             {pot.withdrawals.map((w) => (
               <li
                 key={w.id}
-                className="flex items-center justify-between rounded-lg border border-neutral-200 p-4 text-sm"
+                className="flex items-center justify-between rounded-lg border border-brand-light p-4 text-sm"
               >
                 <span>{new Date(w.createdAt).toLocaleDateString()}</span>
                 <span>{formatAmount(w.payoutAmount, pot.currency)}</span>

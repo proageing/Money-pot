@@ -103,7 +103,7 @@ export function ContributeForm({ slug }: { slug: string }) {
           min={1}
           step="0.01"
           required
-          className="rounded-lg border border-neutral-300 px-3 py-2"
+          className="rounded-lg border border-neutral-300 px-3 py-2 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand-light"
         />
       </label>
 
@@ -112,7 +112,7 @@ export function ContributeForm({ slug }: { slug: string }) {
         <input
           name="contributorName"
           maxLength={80}
-          className="rounded-lg border border-neutral-300 px-3 py-2"
+          className="rounded-lg border border-neutral-300 px-3 py-2 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand-light"
         />
       </label>
 
@@ -122,7 +122,7 @@ export function ContributeForm({ slug }: { slug: string }) {
           name="message"
           maxLength={500}
           rows={3}
-          className="rounded-lg border border-neutral-300 px-3 py-2"
+          className="rounded-lg border border-neutral-300 px-3 py-2 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand-light"
         />
       </label>
 
@@ -132,16 +132,16 @@ export function ContributeForm({ slug }: { slug: string }) {
           name="photo"
           type="file"
           accept="image/jpeg,image/png,image/webp"
-          className="text-sm"
+          className="rounded-lg border border-dashed border-brand-light bg-brand-light/20 p-3 text-sm"
         />
       </label>
 
       <label className="flex items-center gap-2 text-sm">
-        <input name="showAmount" type="checkbox" defaultChecked />
+        <input name="showAmount" type="checkbox" defaultChecked className="accent-brand" />
         Show the amount to everyone
       </label>
       <label className="flex items-center gap-2 text-sm">
-        <input name="showMessage" type="checkbox" defaultChecked />
+        <input name="showMessage" type="checkbox" defaultChecked className="accent-brand" />
         Show the message to everyone
       </label>
 
@@ -150,7 +150,7 @@ export function ContributeForm({ slug }: { slug: string }) {
       <button
         type="submit"
         disabled={submitting}
-        className="mt-2 rounded-full bg-brand px-6 py-3 font-semibold text-white disabled:opacity-50"
+        className="mt-2 rounded-full bg-brand px-6 py-3 font-semibold text-white transition hover:bg-brand-dark disabled:opacity-50"
       >
         {submitting ? "Preparing…" : "Continue to payment"}
       </button>
@@ -191,7 +191,7 @@ function PaymentStep({ slug }: { slug: string }) {
       <button
         type="submit"
         disabled={!stripe || submitting}
-        className="mt-2 rounded-full bg-brand px-6 py-3 font-semibold text-white disabled:opacity-50"
+        className="mt-2 rounded-full bg-brand px-6 py-3 font-semibold text-white transition hover:bg-brand-dark disabled:opacity-50"
       >
         {submitting ? "Processing…" : "Proceed to payment"}
       </button>

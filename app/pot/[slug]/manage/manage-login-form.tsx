@@ -30,7 +30,7 @@ export function ManageLoginForm({
 
   if (submitted) {
     return (
-      <p className="rounded-lg border border-blue-200 bg-blue-50 p-4 text-sm text-blue-900">
+      <p className="rounded-lg border border-brand-light bg-brand-light/40 p-4 text-sm text-brand-dark">
         If that email manages this pot, we&apos;ve sent a link to it. The
         link expires in 15 minutes.
       </p>
@@ -54,13 +54,13 @@ export function ManageLoginForm({
           name="email"
           type="email"
           required
-          className="rounded-lg border border-neutral-300 px-3 py-2"
+          className="rounded-lg border border-neutral-300 px-3 py-2 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand-light"
         />
       </label>
       <button
         type="submit"
         disabled={submitting}
-        className="rounded-full bg-brand px-6 py-3 font-semibold text-white disabled:opacity-50"
+        className="rounded-full bg-brand px-6 py-3 font-semibold text-white transition hover:bg-brand-dark disabled:opacity-50"
       >
         {submitting ? "Sending…" : "Email me a manage link"}
       </button>

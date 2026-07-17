@@ -45,7 +45,7 @@ export function WithdrawForm({
   }
 
   return (
-    <div className="rounded-xl border border-neutral-200 p-6">
+    <div className="rounded-2xl border border-brand-light bg-white p-6">
       <h2 className="text-lg font-semibold">Withdrawal</h2>
       <p className="mt-1 text-2xl font-bold">
         {formatAmount(availableAmount, currency)}
@@ -60,7 +60,7 @@ export function WithdrawForm({
             key={option}
             className={`flex items-center justify-between rounded-lg border p-3 text-sm ${
               tipPercent === option
-                ? "border-neutral-900"
+                ? "border-brand bg-brand-light/40"
                 : "border-neutral-200"
             }`}
           >
@@ -70,6 +70,7 @@ export function WithdrawForm({
                 name="tipPercent"
                 checked={tipPercent === option}
                 onChange={() => setTipPercent(option)}
+                className="accent-brand"
               />
               {option}%
             </span>
@@ -95,7 +96,7 @@ export function WithdrawForm({
         type="button"
         onClick={handleWithdraw}
         disabled={submitting || availableAmount <= 0}
-        className="mt-4 w-full rounded-full bg-brand px-6 py-3 font-semibold text-white disabled:opacity-50"
+        className="mt-4 w-full rounded-full bg-brand px-6 py-3 font-semibold text-white transition hover:bg-brand-dark disabled:opacity-50"
       >
         {submitting ? "Processing…" : "Send to my bank"}
       </button>

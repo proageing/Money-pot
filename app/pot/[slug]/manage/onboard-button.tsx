@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ShieldCheck } from "lucide-react";
 
 export function OnboardButton({ slug }: { slug: string }) {
   const [loading, setLoading] = useState(false);
@@ -25,8 +26,11 @@ export function OnboardButton({ slug }: { slug: string }) {
   }
 
   return (
-    <div className="rounded-xl border border-neutral-200 p-6">
-      <h2 className="text-lg font-semibold">Verify your identity</h2>
+    <div className="rounded-2xl border border-brand-light bg-white p-6">
+      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-light text-brand-dark">
+        <ShieldCheck size={18} strokeWidth={2} />
+      </span>
+      <h2 className="mt-3 text-lg font-semibold">Verify your identity</h2>
       <p className="mt-1 text-sm text-neutral-600">
         Required once, via Stripe, before your first withdrawal.
       </p>
@@ -35,7 +39,7 @@ export function OnboardButton({ slug }: { slug: string }) {
         type="button"
         onClick={handleClick}
         disabled={loading}
-        className="mt-4 rounded-full bg-brand px-6 py-3 font-semibold text-white disabled:opacity-50"
+        className="mt-4 rounded-full bg-brand px-6 py-3 font-semibold text-white transition hover:bg-brand-dark disabled:opacity-50"
       >
         {loading ? "Redirecting…" : "Verify with Stripe"}
       </button>

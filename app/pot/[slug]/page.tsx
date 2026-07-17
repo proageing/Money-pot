@@ -108,7 +108,7 @@ export default async function PotPage(props: PageProps<"/pot/[slug]">) {
           </div>
         </div>
 
-        <div className="flex flex-col items-center justify-center rounded-xl bg-neutral-50 p-6">
+        <div className="flex flex-col items-center justify-center rounded-2xl bg-brand-light/40 p-6">
           <Image
             src={qrDataUrl}
             alt={`QR code linking to ${pot.title}`}
@@ -139,7 +139,7 @@ export default async function PotPage(props: PageProps<"/pot/[slug]">) {
         ) : (
           <ul className="mt-4 flex flex-col gap-3">
             {pot.contributions.map((c) => (
-              <li key={c.id} className="rounded-lg border border-neutral-200 p-4">
+              <li key={c.id} className="rounded-lg border border-brand-light p-4">
                 <div className="flex items-baseline justify-between">
                   <span className="font-semibold">
                     {c.contributorName ?? "Anonymous"}

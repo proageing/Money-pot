@@ -43,7 +43,7 @@ export default async function AlbumPage(props: PageProps<"/pot/[slug]/album">) {
           {pot.contributions.map((c) => (
             <li
               key={c.id}
-              className="break-inside-avoid rounded-xl border border-neutral-200 p-5"
+              className="break-inside-avoid rounded-2xl border border-brand-light bg-white p-5"
             >
               {c.messageVisibility === "EVERYONE" && c.photoUrl && (
                 <Image

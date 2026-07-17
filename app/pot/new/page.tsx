@@ -58,7 +58,7 @@ export default function NewPotPage() {
             minLength={3}
             maxLength={80}
             placeholder="Daniel's farewell"
-            className="rounded-lg border border-neutral-300 px-3 py-2"
+            className="rounded-lg border border-neutral-300 px-3 py-2 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand-light"
           />
         </label>
 
@@ -68,7 +68,7 @@ export default function NewPotPage() {
             name="description"
             maxLength={1000}
             rows={3}
-            className="rounded-lg border border-neutral-300 px-3 py-2"
+            className="rounded-lg border border-neutral-300 px-3 py-2 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand-light"
           />
         </label>
 
@@ -80,7 +80,7 @@ export default function NewPotPage() {
             min={1}
             step="0.01"
             placeholder="1000"
-            className="rounded-lg border border-neutral-300 px-3 py-2"
+            className="rounded-lg border border-neutral-300 px-3 py-2 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand-light"
           />
         </label>
 
@@ -89,11 +89,11 @@ export default function NewPotPage() {
           <input
             name="deadline"
             type="date"
-            className="rounded-lg border border-neutral-300 px-3 py-2"
+            className="rounded-lg border border-neutral-300 px-3 py-2 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand-light"
           />
         </label>
 
-        <hr className="border-neutral-200" />
+        <hr className="border-brand-light" />
 
         <label className="flex flex-col gap-1">
           <span className="text-sm font-medium">Your email</span>
@@ -102,7 +102,7 @@ export default function NewPotPage() {
             type="email"
             required
             placeholder="you@example.com"
-            className="rounded-lg border border-neutral-300 px-3 py-2"
+            className="rounded-lg border border-neutral-300 px-3 py-2 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand-light"
           />
           <span className="text-xs text-neutral-500">
             We&apos;ll use this to send you the pot&apos;s management link.
@@ -114,7 +114,7 @@ export default function NewPotPage() {
           <input
             name="organizerName"
             maxLength={80}
-            className="rounded-lg border border-neutral-300 px-3 py-2"
+            className="rounded-lg border border-neutral-300 px-3 py-2 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand-light"
           />
         </label>
 
@@ -123,7 +123,7 @@ export default function NewPotPage() {
         <button
           type="submit"
           disabled={submitting}
-          className="mt-2 rounded-full bg-brand px-6 py-3 font-semibold text-white disabled:opacity-50"
+          className="mt-2 rounded-full bg-brand px-6 py-3 font-semibold text-white transition hover:bg-brand-dark disabled:opacity-50"
         >
           {submitting ? "Creating…" : "Create a pot"}
         </button>
