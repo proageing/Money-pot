@@ -31,6 +31,19 @@ export default async function PotPage(props: PageProps<"/pot/[slug]">) {
     ? Math.min(100, Math.round((totalCollected / pot.goalAmount) * 100))
     : null;
 
+  const now = new Date();
+  const isPastDeadline = pot.deadline ? pot.deadline < now : false;
+  const isClosed = pot.status === "CLOSED" || isPastDeadline;
+  const daysLeft =
+    pot.deadline && !isPastDeadline
+      ? Math.max(
+          1,
+          Math.ceil(
+            (pot.deadline.getTime() - now.getTime()) / (24 * 60 * 60 * 1000),
+          ),
+        )
+      : null;
+
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL ?? "http://localhost:3000";
   const potUrl = `${baseUrl}/pot/${pot.slug}`;
   const qrDataUrl = await QRCode.toDataURL(potUrl, { margin: 1, width: 240 });
@@ -40,6 +53,17 @@ export default async function PotPage(props: PageProps<"/pot/[slug]">) {
       <div className="grid gap-10 md:grid-cols-2">
         <div>
           <h1 className="text-3xl font-bold">{pot.title}</h1>
+          <p
+            className={`mt-1 text-sm font-semibold ${
+              isClosed ? "text-neutral-500" : "text-green-700"
+            }`}
+          >
+            {isClosed
+              ? "Pot closed"
+              : daysLeft !== null
+                ? `${daysLeft} day${daysLeft === 1 ? "" : "s"} left`
+                : null}
+          </p>
           {pot.description && (
             <p className="mt-3 text-neutral-600">{pot.description}</p>
           )}
@@ -69,12 +93,18 @@ export default async function PotPage(props: PageProps<"/pot/[slug]">) {
           </div>
 
           <div className="mt-8 flex gap-3">
-            <Link
-              href={`/pot/${pot.slug}/contribute`}
-              className="rounded-full bg-neutral-900 px-6 py-3 font-semibold text-white"
-            >
-              Contribute
-            </Link>
+            {isClosed ? (
+              <span className="rounded-full bg-neutral-200 px-6 py-3 font-semibold text-neutral-500">
+                Contributions closed
+              </span>
+            ) : (
+              <Link
+                href={`/pot/${pot.slug}/contribute`}
+                className="rounded-full bg-neutral-900 px-6 py-3 font-semibold text-white"
+              >
+                Contribute
+              </Link>
+            )}
           </div>
         </div>
 
@@ -93,7 +123,15 @@ export default async function PotPage(props: PageProps<"/pot/[slug]">) {
       </div>
 
       <section className="mt-12">
-        <h2 className="text-lg font-semibold">Recent contributions</h2>
+        <div className="flex items-baseline justify-between">
+          <h2 className="text-lg font-semibold">Recent contributions</h2>
+          <Link
+            href={`/pot/${pot.slug}/album`}
+            className="text-sm font-medium text-neutral-600 underline"
+          >
+            View album
+          </Link>
+        </div>
         {pot.contributions.length === 0 ? (
           <p className="mt-3 text-sm text-neutral-500">
             No contributions yet. Be the first to inspire others.
@@ -114,6 +152,16 @@ export default async function PotPage(props: PageProps<"/pot/[slug]">) {
                 </div>
                 {c.messageVisibility === "EVERYONE" && c.message && (
                   <p className="mt-1 text-sm text-neutral-700">{c.message}</p>
+                )}
+                {c.messageVisibility === "EVERYONE" && c.photoUrl && (
+                  <Image
+                    src={c.photoUrl}
+                    alt=""
+                    width={96}
+                    height={96}
+                    className="mt-2 h-24 w-24 rounded-lg object-cover"
+                    unoptimized
+                  />
                 )}
               </li>
             ))}

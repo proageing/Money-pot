@@ -8,12 +8,10 @@ const TIP_OPTIONS = [0, 2, 4] as const;
 
 export function WithdrawForm({
   slug,
-  manageToken,
   availableAmount,
   currency,
 }: {
   slug: string;
-  manageToken: string;
   availableAmount: number;
   currency: string;
 }) {
@@ -32,7 +30,7 @@ export function WithdrawForm({
     const res = await fetch(`/api/pots/${slug}/withdrawals`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ manageToken, tipPercent }),
+      body: JSON.stringify({ tipPercent }),
     });
 
     setSubmitting(false);

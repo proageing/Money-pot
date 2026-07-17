@@ -38,8 +38,8 @@ export default function NewPotPage() {
       return;
     }
 
-    const { slug, manageToken } = await res.json();
-    router.push(`/pot/${slug}/created?token=${manageToken}`);
+    const { slug } = await res.json();
+    router.push(`/pot/${slug}/created`);
   }
 
   return (

@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { stripe } from "@/lib/stripe";
 import { withdrawSchema } from "@/lib/validation";
 import { getAvailableBalance } from "@/lib/balance";
+import { hasValidManageSession } from "@/lib/manage-session";
 
 export async function POST(
   request: Request,
@@ -15,14 +16,14 @@ export async function POST(
     return NextResponse.json({ error: "Invalid request" }, { status: 400 });
   }
 
-  const { manageToken, tipPercent } = parsed.data;
+  const { tipPercent } = parsed.data;
 
   const pot = await prisma.pot.findUnique({
     where: { slug },
     include: { organizer: true },
   });
 
-  if (!pot || pot.manageToken !== manageToken) {
+  if (!pot || !(await hasValidManageSession(pot.id))) {
     return NextResponse.json({ error: "Not authorized" }, { status: 403 });
   }
 

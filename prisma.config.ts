@@ -9,6 +9,13 @@ export default defineConfig({
     path: "prisma/migrations",
   },
   datasource: {
-    url: process.env["DATABASE_URL"],
+    // The CLI (migrate/generate) connects with this URL. Prefers DIRECT_URL
+    // so migrations bypass Neon's pooled connection, which doesn't support
+    // the advisory locks migrations take; falls back to DATABASE_URL for
+    // plain (non-pooled) Postgres setups where DIRECT_URL isn't set.
+    // The app itself connects separately at runtime via the @prisma/adapter-pg
+    // instance in lib/prisma.ts, which always uses DATABASE_URL (the pooled
+    // connection in production).
+    url: process.env["DIRECT_URL"] ?? process.env["DATABASE_URL"],
   },
 });
