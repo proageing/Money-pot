@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Geist, Geist_Mono } from "next/font/google";
+import { PotMark } from "@/components/pot-mark";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -28,7 +30,23 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <header className="border-b border-neutral-100">
+          <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+            <Link href="/" className="flex items-center gap-2 font-semibold">
+              <PotMark className="h-8 w-8" />
+              Money Pot
+            </Link>
+            <Link
+              href="/pot/new"
+              className="rounded-full bg-neutral-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-neutral-800"
+            >
+              Start a pot
+            </Link>
+          </div>
+        </header>
+        <div className="flex flex-1 flex-col">{children}</div>
+      </body>
     </html>
   );
 }

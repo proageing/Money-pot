@@ -51,7 +51,9 @@ export function WithdrawForm({
         {formatAmount(availableAmount, currency)}
       </p>
 
-      <p className="mt-4 text-sm font-medium">Choose to support us</p>
+      <p className="mt-4 text-sm font-medium">
+        Leave an optional tip to keep Money Pot running
+      </p>
       <div className="mt-2 flex flex-col gap-2">
         {TIP_OPTIONS.map((option) => (
           <label
@@ -83,8 +85,8 @@ export function WithdrawForm({
       </div>
 
       <p className="mt-3 text-xs text-neutral-500">
-        Your contribution to us: {formatAmount(tipAmount, currency)}. You
-        receive: {formatAmount(payoutAmount, currency)}.
+        Tip: {formatAmount(tipAmount, currency)}. Payout to your bank:{" "}
+        {formatAmount(payoutAmount, currency)}.
       </p>
 
       {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
@@ -95,7 +97,7 @@ export function WithdrawForm({
         disabled={submitting || availableAmount <= 0}
         className="mt-4 w-full rounded-full bg-neutral-900 px-6 py-3 font-semibold text-white disabled:opacity-50"
       >
-        {submitting ? "Processing…" : "Confirm withdrawal"}
+        {submitting ? "Processing…" : "Send to my bank"}
       </button>
     </div>
   );
